@@ -3,7 +3,7 @@
   "image": "mcr.microsoft.com/devcontainers/python:3.12",
   "features": {
     // 第3回の Pi デモ・発展課題用（第7回は simplechat の画面のビルドにも使う）
-    "ghcr.io/devcontainers/features/node:1": { "version": "lts" },
+    "ghcr.io/devcontainers/features/node:1": { "version": "24" },
     // 第7回: AWS へのデプロイ（Terraform と AWS CLI）
     "ghcr.io/devcontainers/features/terraform:1": {
       "version": "1.17.2",
@@ -26,7 +26,7 @@
       "documentationUrl": "https://aistudio.google.com/apikey"
     }
   },
-  "postCreateCommand": "pipx install uv && uv sync --frozen",
+  "postCreateCommand": "corepack enable && corepack prepare pnpm@10 --activate && pipx install 'uv>=0.12.10' && uv sync --frozen",
   "customizations": {
     "vscode": {
       "extensions": ["ms-python.python", "GitHub.copilot-chat", "hashicorp.terraform"],
